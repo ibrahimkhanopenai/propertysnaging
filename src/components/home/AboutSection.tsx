@@ -9,8 +9,8 @@ import { localePath, type Locale } from "@/i18n/config";
 import { siteImage } from "@/lib/site-images";
 
 /**
- * "About us" editorial dossier: an oversized statement headline, a tall asymmetric
- * portrait of the handover with copper inspection-marker annotations, and the genuine
+ * "About us" editorial dossier: an oversized statement headline, a 16:9 photo of the
+ * handover (uncropped) with copper inspection-marker annotations, and the genuine
  * 10,000+ inspection-hours fact set as an outsized pull-stat beside the story.
  */
 export async function AboutSection({ locale, dict }: { locale: Locale; dict: Dictionary }) {
@@ -29,11 +29,12 @@ export async function AboutSection({ locale, dict }: { locale: Locale; dict: Dic
           <span aria-hidden="true" className="mt-6 block h-px w-16 bg-brand" />
         </Reveal>
 
-        {/* Asymmetric body: tall annotated image at the start, offset story column at the end */}
+        {/* Asymmetric body: annotated image at the start, offset story column at the end */}
         <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-12 lg:items-start lg:gap-16">
           <Reveal delay={120} className="lg:col-span-6">
             <figure className="relative">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] border border-line bg-white sm:aspect-[16/11] lg:aspect-[4/5]">
+              {/* 16:9 = the photo's own shape, so the handover (hands + model house) is never cropped */}
+              <div className="relative aspect-video overflow-hidden rounded-[28px] border border-line bg-white">
                 <Image
                   src={photo.src}
                   alt={photo.alt}

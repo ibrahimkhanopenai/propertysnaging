@@ -8,6 +8,7 @@ export function PageHero({
   breadcrumbs,
   image,
   imageAlt,
+  imageWide = false,
   children,
 }: {
   h1: string;
@@ -15,6 +16,8 @@ export function PageHero({
   breadcrumbs: Array<{ name: string; url: string }>;
   image?: string;
   imageAlt?: string;
+  /** 16:9 frame instead of 4:3, for wide photos that must not be cropped (About us) */
+  imageWide?: boolean;
   children?: React.ReactNode;
 }) {
   return (
@@ -27,7 +30,7 @@ export function PageHero({
           {children ? <div className="flex flex-wrap gap-3 pt-1">{children}</div> : null}
         </div>
         {image ? (
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[22px] bg-mist">
+          <div className={`relative ${imageWide ? "aspect-video" : "aspect-[4/3]"} overflow-hidden rounded-[22px] bg-mist`}>
             <Image src={image} alt={imageAlt || h1} fill priority sizes="(min-width: 1024px) 580px, 100vw" className="object-cover" />
           </div>
         ) : null}

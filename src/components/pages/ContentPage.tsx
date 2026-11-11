@@ -45,6 +45,7 @@ export async function ContentPage({ pageKey, locale, children }: { pageKey: Page
         intro={c.intro}
         image={photo?.src}
         imageAlt={photo?.alt}
+        imageWide={pageKey === "about"}
         breadcrumbs={[
           { name: dict.common.home, url: home },
           { name: c.breadcrumb, url: path },

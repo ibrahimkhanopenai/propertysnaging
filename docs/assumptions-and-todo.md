@@ -44,7 +44,7 @@ Pattern to follow: DB table + admin screen + server reads with a code fallback, 
 - [ ] Blog featured/OG images are placeholders picked from the site's own photos (2026-10-17): replace them per post in Admin → Posts (change "OG image" too, or clear it so it follows the featured image)
 - [x] Post 5 (`/property-snagging-inspection-dubai-abudhabi-sharjah/`) OG image was a sample photo (star trails) — now `/images/hero-city-in-hand.png` (client's choice, 2026-10-17)
 - [ ] Location photos: Dubai, Ajman, Fujairah and UAQ reuse inspection photos from the scope/gallery sets (2026-10-12) — replace with photos taken in each emirate when the client sends them (Admin → Images → Location page heroes, or `site.images.locations`). The WordPress pages used a stock "house + coins" image (`sale.jpg`), not used here (not an inspection photo)
-- [ ] About photo (`/images/about/property-handover.jpg`) is an Unsplash+ premium image with a visible watermark — replace with a licensed/real photo
+- [x] About photo (`/images/about/property-handover.jpg`) was an Unsplash+ premium image with a visible watermark — replaced with the client's branded photo (inspector in the Property Inspectors polo handing over a model house), 2026-11-11
 - [ ] Homepage Sample report collage (`/images/reports/sample-report-page-{1,2,3}.jpg`) is stock photography (hi-vis vest, hard hat), not our jobs — client asked for original photos (2026-10-09)
 
 ### Asked the client, waiting for a reply (2026-10-09)
