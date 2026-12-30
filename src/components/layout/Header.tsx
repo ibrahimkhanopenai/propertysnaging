@@ -46,7 +46,7 @@ export async function Header({ locale, dict }: { locale: Locale; dict: Dictionar
           <ul className="group/nav flex items-stretch">
             {nav.map((item) => (
               <li key={item.label} data-mega={item.groups ? "" : undefined} className={`${item.groups ? "group static" : "group relative"} flex items-center`}>
-                <Link href={item.href} className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-2 py-2 text-[15px] text-ink-soft hover:text-ink 2xl:px-2.5">
+                <Link href={item.href} className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-2 py-2 text-[15px] text-ink-soft hover:text-ink max-[1339px]:px-[5px] 2xl:px-2.5">
                   {item.label}
                   {item.children || item.groups ? <Icon name="chevron" size={14} /> : null}
                 </Link>

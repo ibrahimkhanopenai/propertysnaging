@@ -49,6 +49,7 @@ src/
     admin/                 CMS (own root layout, noindex)
       actions.ts           ALL server actions (auth, posts, redirects, leads)
     api/leads/             Quote form endpoint (MySQL + background email)
+    api/ai-report/         AI report analyzer: analyze + question (docs/ai-report.md)
     api/admin/upload/      Admin image upload → UPLOAD_DIR
     uploads/[...path]/     Serves uploaded images
     sitemap.ts, robots.ts
@@ -106,6 +107,7 @@ what changed, files touched, decisions, follow-ups. Read the latest 3 changelog 
 | `docs/design-system.md` | Any UI work |
 | `docs/admin-cms.md` | Blog/admin/auth/DB work |
 | `docs/blog-post-fields.md` | Adding/editing a blog post: what each field means and how to fill it |
+| `docs/ai-report.md` | AI report analyzer, homepage slider, its server setup. **Never name the AI provider in this repo** |
 | `docs/forms-and-leads.md` | Quote form, WhatsApp, SMTP |
 | `docs/i18n.md` | Arabic / translations |
 | `docs/deployment-local.md` | Install, build, run, MySQL setup |

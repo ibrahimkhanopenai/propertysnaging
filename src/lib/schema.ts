@@ -66,6 +66,22 @@ export function faqSchema(faqs: Array<{ q: string; a: string }>) {
   };
 }
 
+/** AI report analyzer page */
+export function webApplicationSchema(o: { name: string; description: string; url: string; inLanguage: string }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: o.name,
+    description: o.description,
+    url: absoluteUrl(o.url),
+    inLanguage: o.inLanguage,
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "Any",
+    isAccessibleForFree: true,
+    provider: { "@id": orgId },
+  };
+}
+
 export function serviceSchema(o: { name: string; description: string; url: string; area?: string }) {
   return {
     "@context": "https://schema.org",

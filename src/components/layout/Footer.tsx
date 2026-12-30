@@ -44,6 +44,7 @@ export async function Footer({ locale, dict }: { locale: Locale; dict: Dictionar
         { label: dict.nav.blog, href: L("/blog/") },
         { label: dict.nav.developerHub, href: L("/snagging-by-developer/") },
         { label: dict.nav.sampleReport, href: L("/sample-report/") },
+        { label: dict.aiReport.breadcrumb, href: L("/ai-report-analyzer/") },
         { label: dict.footer.checklist, href: L("/check-list/") },
         { label: dict.footer.companyProfile, href: L("/company-profile/") },
         { label: dict.footer.inspectionTools, href: L("/inspection-tools/") },

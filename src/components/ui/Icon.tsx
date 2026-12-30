@@ -26,6 +26,7 @@ const paths = {
   camera: (<><path d="M4 7h3l2-3h6l2 3h3v13H4z" /><circle cx="12" cy="13" r="3.5" /></>),
   file: (<><path d="M6 2h9l5 5v15H6z" /><path d="M14 2v6h6M9 13h8M9 17h6" /></>),
   search: (<><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></>),
+  spark: (<><path d="M11 4l1.8 5.2L18 11l-5.2 1.8L11 18l-1.8-5.2L4 11l5.2-1.8z" /><path d="M19 3v4M17 5h4M19 17v3M17.5 18.5h3" /></>),
   users: (<><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20a6.5 6.5 0 0 1 13 0" /><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6" /></>),
 } as const;
 

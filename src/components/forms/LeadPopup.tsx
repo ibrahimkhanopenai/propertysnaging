@@ -13,7 +13,8 @@ const DELAY_MS = 10_000;
  * BUA (sq ft); Submit opens WhatsApp with those details, and a small, discreet close button.
  * Nothing is posted to /api/leads/ (no phone field — WhatsApp gives us the number).
  * Shown once per browser session. On phones it is a bottom sheet (not full-screen) to limit
- * Google's "intrusive interstitial" risk. Never shown on /contact-us/.
+ * Google's "intrusive interstitial" risk. Never shown on /contact-us/ or
+ * /ai-report-analyzer/, and it waits while a visitor uses the report box on the homepage.
  */
 export function LeadPopup({ t, whatsapp }: { t: Dictionary["popup"]; whatsapp: string }) {
   const [open, setOpen] = useState(false);
@@ -22,18 +23,25 @@ export function LeadPopup({ t, whatsapp }: { t: Dictionary["popup"]; whatsapp: s
   const pathname = usePathname() || "";
 
   useEffect(() => {
-    if (pathname.includes("/contact-us")) return;
+    if (pathname.includes("/contact-us") || pathname.includes("/ai-report-analyzer")) return;
     let seen = false;
     try {
       seen = sessionStorage.getItem(KEY) === "1";
     } catch {}
     if (seen) return;
-    const timer = window.setTimeout(() => {
+    let timer = 0;
+    const show = () => {
+      // Never on top of a report that is being read or asked about: wait and look again
+      if (document.querySelector("[data-report-box][data-in-use]")) {
+        timer = window.setTimeout(show, DELAY_MS);
+        return;
+      }
       setOpen(true);
       try {
         sessionStorage.setItem(KEY, "1");
       } catch {}
-    }, DELAY_MS);
+    };
+    timer = window.setTimeout(show, DELAY_MS);
     return () => window.clearTimeout(timer);
   }, [pathname]);
 
