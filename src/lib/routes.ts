@@ -44,6 +44,7 @@ export const staticRoutes = [
   { key: "blog", path: "/blog/", group: "blog", priority: 0.8, changeFrequency: "weekly", legacy: true },
   // ── Downloads (legacy) ──
   { key: "sampleReport", path: "/sample-report/", group: "info", priority: 0.8, changeFrequency: "monthly", legacy: true },
+  { key: "aiReport", path: "/ai-report-analyzer/", group: "info", priority: 0.8, changeFrequency: "monthly", legacy: false },
   { key: "companyProfile", path: "/company-profile/", group: "download", priority: 0.4, changeFrequency: "yearly", legacy: true },
   { key: "checkList", path: "/check-list/", group: "download", priority: 0.6, changeFrequency: "yearly", legacy: true },
   { key: "inspectionTools", path: "/inspection-tools/", group: "download", priority: 0.4, changeFrequency: "yearly", legacy: true },

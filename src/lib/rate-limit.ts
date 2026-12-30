@@ -38,6 +38,29 @@ export function createRateLimiter({ limit, windowMs, maxKeys = 10_000 }: { limit
   };
 }
 
+/**
+ * Uses per key over the last 24 hours. Unlike the limiter above, a refused try is not counted (so trying
+ * again does not make the wait longer) and a use can be given back when our side failed.
+ */
+export function createDailyQuota(limit: number, maxKeys = 10_000) {
+  const uses = new Map<string, number[]>();
+  const recent = (key: string, now: number) => (uses.get(key) ?? []).filter((t) => now - t < 24 * 60 * 60_000);
+  return {
+    /** Counts one use and returns true, or returns false when the limit is reached. */
+    take(key: string, now = Date.now()): boolean {
+      const times = recent(key, now);
+      if (times.length >= limit) return false;
+      uses.delete(key); // re-added last, so the longest unused key is dropped first
+      uses.set(key, [...times, now]);
+      if (uses.size > maxKeys) uses.delete(uses.keys().next().value!);
+      return true;
+    },
+    giveBack(key: string) {
+      uses.get(key)?.pop();
+    },
+  };
+}
+
 /** Client IP from the reverse proxy header (first hop), or "local" in dev. */
 export function clientIp(headers: Headers): string {
   return headers.get("x-forwarded-for")?.split(",")[0]?.trim() || headers.get("x-real-ip")?.trim() || "local";

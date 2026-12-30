@@ -122,6 +122,7 @@ export const pagesEn: Record<OtherPageKey, PageContent> = {
     sections: [
       { title: "Information we collect", paragraphs: ["Your name, phone number, email and property details when you request a quote or book an inspection."] },
       { title: "How we use it", paragraphs: ["Only to respond to your request, schedule inspections and deliver reports. We do not sell your data."] },
+      { title: "AI report analyzer", paragraphs: ["When you upload a report to our AI report analyzer, we do not save the PDF. We remove email addresses and UAE phone numbers from its text and send the text and your questions to an external AI service that analyzes them. We keep the text on our server for about an hour after your last question, then delete it. The summary and chat are also stored in your own browser for one hour. Please remove other personal details before you upload."] },
       { title: "Contact", paragraphs: [`For any privacy question, email ${site.email}.`] },
     ],
   },

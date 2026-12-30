@@ -39,4 +39,4 @@ export type PageContent = {
 };
 
 /** Every route except home/blog and the custom-built pages has copy in content/ */
-export type PageKey = Exclude<RouteKey, "home" | "blog" | "reviews" | "faqs" | "contact" | "gallery" | "developerHub">;
+export type PageKey = Exclude<RouteKey, "home" | "blog" | "reviews" | "faqs" | "contact" | "gallery" | "developerHub" | "aiReport">;

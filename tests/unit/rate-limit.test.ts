@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { clientIp, createRateLimiter } from "@/lib/rate-limit";
+import { clientIp, createDailyQuota, createRateLimiter } from "@/lib/rate-limit";
 
 describe("createRateLimiter", () => {
   it("blocks after the limit inside the window", () => {
@@ -26,6 +26,29 @@ describe("createRateLimiter", () => {
     for (let i = 0; i < 10; i++) l.hit(`ip${i}`, 0);
     // the oldest key was evicted, so it starts fresh
     expect(l.hit("ip0", 1)).toBe(false);
+  });
+});
+
+describe("createDailyQuota", () => {
+  const day = 24 * 60 * 60_000;
+  it("refuses over the limit, without making the wait longer", () => {
+    const q = createDailyQuota(1);
+    expect(q.take("ip", 0)).toBe(true);
+    expect(q.take("ip", day - 1)).toBe(false);
+    expect(q.take("ip", day)).toBe(true);
+  });
+  it("gives a use back", () => {
+    const q = createDailyQuota(1);
+    q.take("ip", 0);
+    q.giveBack("ip");
+    q.giveBack("other");
+    expect(q.take("ip", 1)).toBe(true);
+  });
+  it("never keeps more than maxKeys", () => {
+    const q = createDailyQuota(1, 2);
+    for (const key of ["a", "b", "c"]) q.take(key, 0);
+    expect(q.take("a", 1)).toBe(true);
+    expect(q.take("c", 1)).toBe(false);
   });
 });
 

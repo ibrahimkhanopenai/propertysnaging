@@ -1,7 +1,7 @@
 # Install, build & run (self-hosted)
 
 ## Requirements
-Node.js ≥ 20.9 (22 LTS recommended), MySQL 8+, ~1 GB RAM.
+Node.js ≥ 20.9 (22 LTS recommended), MySQL 8+, ~1 GB RAM. The AI report analyzer also needs `poppler-utils`, two nginx lines and three `.env` values: see `docs/ai-report.md`.
 
 ## 1. MySQL
 ```sql
