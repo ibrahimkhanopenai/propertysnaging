@@ -9,10 +9,11 @@
 - Menu: "Sample report" is a dropdown with the AI report analyzer in it. Footer: link under Resources.
 - Privacy policy (EN + AR): new section about uploaded reports.
 - The 10-second pop-up does not open on the new page and waits while the report box is in use.
+- Security updates that CI's `npm audit` asked for: `sanitize-html` 2.19, `domutils` 4.1, `semver` 7.8.6, and an `overrides` entry for `effect` (used inside Prisma 6, which pins an older version).
 
 ## Files touched
 - New: `src/lib/ai-report/`, `src/app/api/ai-report/`, `src/components/ai-report/`, `src/components/home/HeroSlider.tsx`, `src/app/[locale]/ai-report-analyzer/page.tsx`, `docs/ai-report.md`, `tests/unit/ai-report-*.test.ts`
-- Changed: `src/app/[locale]/page.tsx`, both dictionaries, `src/content/pages.{en,ar}.ts`, `src/content/types.ts`, `src/lib/{routes,schema,rate-limit}.ts`, `src/components/layout/{nav.ts,Footer.tsx,Header.tsx}`, `src/components/forms/LeadPopup.tsx`, `src/components/ui/Icon.tsx`, `.env.example`, `AGENTS.md`, `docs/`
+- Changed: `src/app/[locale]/page.tsx`, both dictionaries, `src/content/pages.{en,ar}.ts`, `src/content/types.ts`, `src/lib/{routes,schema,rate-limit}.ts`, `src/components/layout/{nav.ts,Footer.tsx,Header.tsx}`, `src/components/forms/LeadPopup.tsx`, `src/components/ui/Icon.tsx`, `.env.example`, `AGENTS.md`, `docs/`, `package.json`, `package-lock.json`
 
 ## Decisions & why
 - **The AI provider is not named anywhere in this repository** (client rule, public repository). Address, key and model are server settings. A unit test checks the code and docs.
@@ -26,3 +27,4 @@
 - The server needs `poppler-utils`, two nginx lines and three `.env` values before the analyzer works: see `docs/ai-report.md`.
 - The Arabic copy needs a check by a native speaker.
 - Older bug, not changed here: in Arabic, sections with a sideways entrance stay 90px off (for example the quote card on `/ar/`). In `globals.css`, `[dir="rtl"] .section-reveal > *` is stronger than the `.is-in` rule that resets it.
+- Remove the `effect` override once Prisma ships a fixed version itself.
