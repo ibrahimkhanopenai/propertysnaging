@@ -6,6 +6,7 @@ import { Faq } from "@/components/pages/Faq";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Container } from "@/components/ui/Container";
+import { Icon, type IconName } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { isLocale, localePath } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -14,6 +15,9 @@ import { buildMetadata } from "@/lib/seo";
 
 const path = "/ai-report-analyzer/";
 export const revalidate = 3600;
+
+/** One per item of `aiReport.page.features` ("whatsapp" is a plain speech bubble) */
+const featureIcons: IconName[] = ["spark", "whatsapp", "bolt", "clock", "home"];
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -63,16 +67,16 @@ export default async function AiReportPage({ params }: Props) {
 
       <section className="bg-ink py-16 text-white md:py-24">
         <Container className="flex flex-col gap-10">
-          <SectionHeading title={t.page.stepsTitle} />
-          <ol className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {t.page.steps.map((s, i) => (
-              <li key={s.title} className="flex flex-col gap-3 border-t border-white/20 pt-5">
-                <span aria-hidden="true" className="font-display text-xl font-extrabold tabular-nums text-brand-light">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="font-display text-xl font-extrabold">{s.title}</h3>
-                <p className="leading-relaxed text-zinc-300">{s.text}</p>
+          <SectionHeading title={t.page.featuresTitle} />
+          <ul className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+            {t.page.features.map((f, i) => (
+              <li key={f.title} className="flex flex-col gap-3 border-t border-white/20 pt-5">
+                <Icon name={featureIcons[i]} size={26} className="text-brand-light" />
+                <h3 className="font-display text-xl font-extrabold">{f.title}</h3>
+                <p className="leading-relaxed text-zinc-300">{f.text}</p>
               </li>
             ))}
-          </ol>
+          </ul>
         </Container>
       </section>
 
