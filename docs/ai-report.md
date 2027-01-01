@@ -31,6 +31,8 @@ Visitors upload a snagging report (PDF). AI sorts the defects into critical, mod
 
 These numbers also appear in the dictionaries (box, errors, FAQ): change both. Daily limits are counted in memory, so a deploy resets them.
 
+The client's other website has the same tool with different wording. Keep the two texts different, so search engines do not see duplicate pages.
+
 ## What is stored
 - **Server:** report text, summary and answers in `storage/ai-reports/` (`AI_REPORT_DIR`), deleted about an hour after the last question. File names are a hash of the visitor's cookie. Never put this folder inside `UPLOAD_DIR`, which is public. Nothing goes to MySQL.
 - **Browser:** summary and chat in `localStorage` (`pi_report_chat`) for one hour.

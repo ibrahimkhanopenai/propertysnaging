@@ -155,7 +155,10 @@ export function ReportAnalyzer({ t, locale, waHref, compact = false }: { t: Pick
                 {b.back}
               </button>
             ) : null}
-            <p className="font-display text-base font-bold">{b.title}</p>
+            <div>
+              <p className="font-display text-base font-bold">{b.title}</p>
+              <p className="text-[15px] text-muted">{b.text}</p>
+            </div>
             <form onSubmit={onUpload} noValidate className="flex flex-col gap-3.5">
               <label
                 onDragEnter={() => setDragging(true)}

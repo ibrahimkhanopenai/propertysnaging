@@ -24,13 +24,16 @@ export async function AiReportHero({ locale, dict, slide = false, breadcrumbs }:
             <span aria-hidden="true" className="h-px w-8 bg-brand" />
             {t.kicker}
           </p>
-          <Heading className="font-display text-[clamp(1.75rem,3.6vw,2.75rem)] font-extrabold leading-[1.1] tracking-[-0.03em] text-balance">{t.title}</Heading>
+          <Heading className="font-display text-[clamp(1.75rem,3.6vw,2.75rem)] font-extrabold leading-[1.1] tracking-[-0.03em] text-balance">
+            {/* Hyphenated words ("AI-Powered") stay on one line */}
+            {t.title.split(/(\S+-\S+)/).map((part, i) => (i % 2 ? <span key={i} className="whitespace-nowrap">{part}</span> : part))}
+          </Heading>
           <p className="-mt-1 font-display text-xl font-bold leading-snug tracking-[-0.01em] text-balance md:text-2xl">{t.hook}</p>
           {/* Left out on phones in the slider: it would make both slides taller than the first one needs */}
           <p className={cn("max-w-lg text-lg leading-relaxed text-muted", slide && "max-md:hidden")}>{t.intro}</p>
           <div className="flex flex-wrap gap-3 max-lg:hidden">
             <ButtonLink href={slide ? "#quote" : `${localePath(locale, "/")}#quote`} variant="cta" size="lg" className="rounded-full">{t.book}</ButtonLink>
-            {slide ? <ButtonLink href={localePath(locale, "/ai-report-analyzer/")} variant="outline" size="lg" className="rounded-full">{t.howItWorks}</ButtonLink> : null}
+            {slide ? <ButtonLink href={localePath(locale, "/ai-report-analyzer/")} variant="outline" size="lg" className="rounded-full">{t.tryIt}</ButtonLink> : null}
           </div>
         </div>
         <ReportAnalyzer t={{ box: t.box, errors: t.errors }} locale={locale} waHref={waLink(cfg, t.box.ctaWaMessage)} compact={slide} />
